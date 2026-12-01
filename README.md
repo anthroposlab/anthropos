@@ -25,7 +25,7 @@ It is **a skill only**: plain instructions your agent reads. The tools come from
 
 ## What your agent learns
 
-| | |
+| Topic | What the skill teaches |
 |---|---|
 | **Which tool, when** | A routing table from the user's question to the first tool, then the follow-ups. All 27 tools are documented with arguments and caveats. |
 | **Honest reports** | Show the risk score *and* its reasons, name the source of every number, and always list what was **not** checked. |
