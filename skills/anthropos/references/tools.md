@@ -5,6 +5,43 @@
 Argument names are exactly as the server advertises them; ask the client for `tools/list` if a version differs.
 
 
+
+## At a glance
+
+![All 27 tools](../../../assets/tools.svg)
+
+**22 tools only read. 5 can act** (`swap_execute`, `bridge_execute`, `send_hype`, `send_token`, `confirm_action`) and each of those passes the [Guard](guard-and-safety.md) first. Perps are read-only in this server.
+
+| Tool | Mode | What it does |
+|---|---|---|
+| [`anthropos_status`](#anthropos_status) | read | What ANTHROPOS can do right now and what is still planned |
+| [`policy_show`](#policy_show) | read | The active spending policy and the built-in list of contracts that transactions may call |
+| [`wallet_info`](#wallet_info) | read | The local ANTHROPOS wallet: |
+| [`market_overview`](#market_overview) | read | One-call picture of the Elysium market right now: |
+| [`launch_feed`](#launch_feed) | read | Montra launches from the indexer with their stage |
+| [`montra_token`](#montra_token) | read | Montra pool state for a token: |
+| [`montra_recent_launches`](#montra_recent_launches) | read | Most recent token launches through the Montra factory on Elysium, with live pool state for each |
+| [`token_movement`](#token_movement) | read | How a Montra token has moved: |
+| [`elysium_movers`](#elysium_movers) | read | Top gainers and losers (24h) among the most traded Montra tokens |
+| [`protocol_stats`](#protocol_stats) | read | Montra totals and daily series: |
+| [`v4_hooks`](#v4_hooks) | read | Which Uniswap v4 hooks created pools on Elysium in the last N blocks (Initialize events of the… |
+| [`token_info`](#token_info) | read | ERC-20 basics for a token on Elysium: |
+| [`token_scan`](#token_scan) | read | Full read-only risk scan of an Elysium token: |
+| [`token_deep_check`](#token_deep_check) | read | The full read before buying: |
+| [`check_address`](#check_address) | read | Look at an address before sending anything to it: |
+| [`hype_balance`](#hype_balance) | read | HYPE balance of an address on Elysium mainnet, and whether it is a contract |
+| [`perp_markets`](#perp_markets) | read | Hyperliquid perpetual markets (read-only public data): |
+| [`perp_market`](#perp_market) | read | One Hyperliquid perpetual market in depth (read-only): |
+| [`perp_account`](#perp_account) | read | Any Hyperliquid account's perp positions (read-only, public data): |
+| [`x402_check`](#x402_check) | read | Before paying for an HTTP API that answers 402 Payment Required (x402): |
+| [`swap_quote`](#swap_quote) | read | Quote a swap on Elysium without sending anything |
+| [`bridge_quote`](#bridge_quote) | read | Quote a withdrawal of HYPE from Elysium to HyperEVM (the same address on chain 999) through the native… |
+| [`swap_execute`](#swap_execute-act) | **acts** | Swap tokens from the local wallet on a Montra pool |
+| [`bridge_execute`](#bridge_execute-act) | **acts** | Withdraw HYPE from Elysium to the same address on HyperEVM through the native bridge |
+| [`send_hype`](#send_hype-act) | **acts** | Send HYPE from the local wallet |
+| [`send_token`](#send_token-act) | **acts** | Send USDC or WHYPE from the local wallet |
+| [`confirm_action`](#confirm_action-act) | **acts** | Run an action that was prepared and then approved by a human with `anthropos-mcp approve <id>` |
+
 ## Orientation
 
 ### `anthropos_status`

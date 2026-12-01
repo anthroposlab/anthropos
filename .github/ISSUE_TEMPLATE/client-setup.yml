@@ -1,0 +1,16 @@
+name: Client setup does not work
+description: A connect snippet in the skill failed in a real client
+labels: [setup]
+body:
+  - type: input
+    id: client
+    attributes: {label: Client and version, placeholder: "Codex 0.x, Gemini CLI 0.x, ..."}
+    validations: {required: true}
+  - type: textarea
+    id: tried
+    attributes: {label: What you ran, description: "The exact command or config. Do not paste keys."}
+    validations: {required: true}
+  - type: textarea
+    id: result
+    attributes: {label: What happened, description: "Error text, or what the client showed."}
+    validations: {required: true}
